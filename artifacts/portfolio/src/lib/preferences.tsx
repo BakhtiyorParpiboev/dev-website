@@ -1,10 +1,10 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { translations, type Message } from "./translations";
 
 export type { Message } from "./translations";
 
 export const languages = { en: "English", ko: "한국어", uz: "O‘zbekcha" } as const;
-type Language = keyof typeof languages;
+export type Language = keyof typeof languages;
 type Theme = "light" | "dark";
 
 function readPreference(key: string) {
@@ -40,6 +40,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     readPreference("theme") === "dark" ? "dark" : "light",
   );
 
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
+
   function setLanguage(value: Language) {
     updateLanguage(value);
     savePreference("language", value);
@@ -57,7 +59,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       theme,
       setLanguage,
       toggleTheme,
-      t: (message) => language === "en" ? message : translations[message][language],
+      t: (message) => language === "en" ? message : translations[message]?.[language] || message,
     }}>
       {children}
     </Preferences.Provider>

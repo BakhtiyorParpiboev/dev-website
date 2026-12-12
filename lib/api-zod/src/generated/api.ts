@@ -83,6 +83,34 @@ export const getProfileResponseResumeUrlMax = 2000;
 
 export const getProfileResponsePortfolioUrlMax = 2000;
 
+export const getProfileResponseTranslationsKoHeadlineMax = 120;
+
+export const getProfileResponseTranslationsKoIntroMax = 1000;
+
+export const getProfileResponseTranslationsKoAboutMax = 10000;
+
+export const getProfileResponseTranslationsKoFocusTitleMax = 200;
+
+export const getProfileResponseTranslationsKoFocusDescriptionMax = 3000;
+
+export const getProfileResponseTranslationsKoResumeUrlMax = 2000;
+
+export const getProfileResponseTranslationsKoPortfolioUrlMax = 2000;
+
+export const getProfileResponseTranslationsUzHeadlineMax = 120;
+
+export const getProfileResponseTranslationsUzIntroMax = 1000;
+
+export const getProfileResponseTranslationsUzAboutMax = 10000;
+
+export const getProfileResponseTranslationsUzFocusTitleMax = 200;
+
+export const getProfileResponseTranslationsUzFocusDescriptionMax = 3000;
+
+export const getProfileResponseTranslationsUzResumeUrlMax = 2000;
+
+export const getProfileResponseTranslationsUzPortfolioUrlMax = 2000;
+
 
 
 export const GetProfileResponse = zod.object({
@@ -96,7 +124,27 @@ export const GetProfileResponse = zod.object({
   "githubUrl": zod.string().max(getProfileResponseGithubUrlMax),
   "linkedinUrl": zod.string().max(getProfileResponseLinkedinUrlMax),
   "resumeUrl": zod.string().max(getProfileResponseResumeUrlMax),
-  "portfolioUrl": zod.string().max(getProfileResponsePortfolioUrlMax)
+  "portfolioUrl": zod.string().max(getProfileResponsePortfolioUrlMax),
+  "translations": zod.object({
+  "ko": zod.object({
+  "headline": zod.string().max(getProfileResponseTranslationsKoHeadlineMax).optional(),
+  "intro": zod.string().max(getProfileResponseTranslationsKoIntroMax).optional(),
+  "about": zod.string().max(getProfileResponseTranslationsKoAboutMax).optional(),
+  "focusTitle": zod.string().max(getProfileResponseTranslationsKoFocusTitleMax).optional(),
+  "focusDescription": zod.string().max(getProfileResponseTranslationsKoFocusDescriptionMax).optional(),
+  "resumeUrl": zod.string().max(getProfileResponseTranslationsKoResumeUrlMax).optional(),
+  "portfolioUrl": zod.string().max(getProfileResponseTranslationsKoPortfolioUrlMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "headline": zod.string().max(getProfileResponseTranslationsUzHeadlineMax).optional(),
+  "intro": zod.string().max(getProfileResponseTranslationsUzIntroMax).optional(),
+  "about": zod.string().max(getProfileResponseTranslationsUzAboutMax).optional(),
+  "focusTitle": zod.string().max(getProfileResponseTranslationsUzFocusTitleMax).optional(),
+  "focusDescription": zod.string().max(getProfileResponseTranslationsUzFocusDescriptionMax).optional(),
+  "resumeUrl": zod.string().max(getProfileResponseTranslationsUzResumeUrlMax).optional(),
+  "portfolioUrl": zod.string().max(getProfileResponseTranslationsUzPortfolioUrlMax).optional()
+}).optional()
+}).optional()
 })
 
 
@@ -122,6 +170,34 @@ export const updateProfileBodyResumeUrlMax = 2000;
 
 export const updateProfileBodyPortfolioUrlMax = 2000;
 
+export const updateProfileBodyTranslationsKoHeadlineMax = 120;
+
+export const updateProfileBodyTranslationsKoIntroMax = 1000;
+
+export const updateProfileBodyTranslationsKoAboutMax = 10000;
+
+export const updateProfileBodyTranslationsKoFocusTitleMax = 200;
+
+export const updateProfileBodyTranslationsKoFocusDescriptionMax = 3000;
+
+export const updateProfileBodyTranslationsKoResumeUrlMax = 2000;
+
+export const updateProfileBodyTranslationsKoPortfolioUrlMax = 2000;
+
+export const updateProfileBodyTranslationsUzHeadlineMax = 120;
+
+export const updateProfileBodyTranslationsUzIntroMax = 1000;
+
+export const updateProfileBodyTranslationsUzAboutMax = 10000;
+
+export const updateProfileBodyTranslationsUzFocusTitleMax = 200;
+
+export const updateProfileBodyTranslationsUzFocusDescriptionMax = 3000;
+
+export const updateProfileBodyTranslationsUzResumeUrlMax = 2000;
+
+export const updateProfileBodyTranslationsUzPortfolioUrlMax = 2000;
+
 
 
 export const UpdateProfileBody = zod.object({
@@ -135,7 +211,27 @@ export const UpdateProfileBody = zod.object({
   "githubUrl": zod.string().max(updateProfileBodyGithubUrlMax),
   "linkedinUrl": zod.string().max(updateProfileBodyLinkedinUrlMax),
   "resumeUrl": zod.string().max(updateProfileBodyResumeUrlMax),
-  "portfolioUrl": zod.string().max(updateProfileBodyPortfolioUrlMax)
+  "portfolioUrl": zod.string().max(updateProfileBodyPortfolioUrlMax),
+  "translations": zod.object({
+  "ko": zod.object({
+  "headline": zod.string().max(updateProfileBodyTranslationsKoHeadlineMax).optional(),
+  "intro": zod.string().max(updateProfileBodyTranslationsKoIntroMax).optional(),
+  "about": zod.string().max(updateProfileBodyTranslationsKoAboutMax).optional(),
+  "focusTitle": zod.string().max(updateProfileBodyTranslationsKoFocusTitleMax).optional(),
+  "focusDescription": zod.string().max(updateProfileBodyTranslationsKoFocusDescriptionMax).optional(),
+  "resumeUrl": zod.string().max(updateProfileBodyTranslationsKoResumeUrlMax).optional(),
+  "portfolioUrl": zod.string().max(updateProfileBodyTranslationsKoPortfolioUrlMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "headline": zod.string().max(updateProfileBodyTranslationsUzHeadlineMax).optional(),
+  "intro": zod.string().max(updateProfileBodyTranslationsUzIntroMax).optional(),
+  "about": zod.string().max(updateProfileBodyTranslationsUzAboutMax).optional(),
+  "focusTitle": zod.string().max(updateProfileBodyTranslationsUzFocusTitleMax).optional(),
+  "focusDescription": zod.string().max(updateProfileBodyTranslationsUzFocusDescriptionMax).optional(),
+  "resumeUrl": zod.string().max(updateProfileBodyTranslationsUzResumeUrlMax).optional(),
+  "portfolioUrl": zod.string().max(updateProfileBodyTranslationsUzPortfolioUrlMax).optional()
+}).optional()
+}).optional()
 })
 
 export const updateProfileResponseFullNameMax = 120;
@@ -160,6 +256,34 @@ export const updateProfileResponseResumeUrlMax = 2000;
 
 export const updateProfileResponsePortfolioUrlMax = 2000;
 
+export const updateProfileResponseTranslationsKoHeadlineMax = 120;
+
+export const updateProfileResponseTranslationsKoIntroMax = 1000;
+
+export const updateProfileResponseTranslationsKoAboutMax = 10000;
+
+export const updateProfileResponseTranslationsKoFocusTitleMax = 200;
+
+export const updateProfileResponseTranslationsKoFocusDescriptionMax = 3000;
+
+export const updateProfileResponseTranslationsKoResumeUrlMax = 2000;
+
+export const updateProfileResponseTranslationsKoPortfolioUrlMax = 2000;
+
+export const updateProfileResponseTranslationsUzHeadlineMax = 120;
+
+export const updateProfileResponseTranslationsUzIntroMax = 1000;
+
+export const updateProfileResponseTranslationsUzAboutMax = 10000;
+
+export const updateProfileResponseTranslationsUzFocusTitleMax = 200;
+
+export const updateProfileResponseTranslationsUzFocusDescriptionMax = 3000;
+
+export const updateProfileResponseTranslationsUzResumeUrlMax = 2000;
+
+export const updateProfileResponseTranslationsUzPortfolioUrlMax = 2000;
+
 
 
 export const UpdateProfileResponse = zod.object({
@@ -173,7 +297,27 @@ export const UpdateProfileResponse = zod.object({
   "githubUrl": zod.string().max(updateProfileResponseGithubUrlMax),
   "linkedinUrl": zod.string().max(updateProfileResponseLinkedinUrlMax),
   "resumeUrl": zod.string().max(updateProfileResponseResumeUrlMax),
-  "portfolioUrl": zod.string().max(updateProfileResponsePortfolioUrlMax)
+  "portfolioUrl": zod.string().max(updateProfileResponsePortfolioUrlMax),
+  "translations": zod.object({
+  "ko": zod.object({
+  "headline": zod.string().max(updateProfileResponseTranslationsKoHeadlineMax).optional(),
+  "intro": zod.string().max(updateProfileResponseTranslationsKoIntroMax).optional(),
+  "about": zod.string().max(updateProfileResponseTranslationsKoAboutMax).optional(),
+  "focusTitle": zod.string().max(updateProfileResponseTranslationsKoFocusTitleMax).optional(),
+  "focusDescription": zod.string().max(updateProfileResponseTranslationsKoFocusDescriptionMax).optional(),
+  "resumeUrl": zod.string().max(updateProfileResponseTranslationsKoResumeUrlMax).optional(),
+  "portfolioUrl": zod.string().max(updateProfileResponseTranslationsKoPortfolioUrlMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "headline": zod.string().max(updateProfileResponseTranslationsUzHeadlineMax).optional(),
+  "intro": zod.string().max(updateProfileResponseTranslationsUzIntroMax).optional(),
+  "about": zod.string().max(updateProfileResponseTranslationsUzAboutMax).optional(),
+  "focusTitle": zod.string().max(updateProfileResponseTranslationsUzFocusTitleMax).optional(),
+  "focusDescription": zod.string().max(updateProfileResponseTranslationsUzFocusDescriptionMax).optional(),
+  "resumeUrl": zod.string().max(updateProfileResponseTranslationsUzResumeUrlMax).optional(),
+  "portfolioUrl": zod.string().max(updateProfileResponseTranslationsUzPortfolioUrlMax).optional()
+}).optional()
+}).optional()
 })
 
 
@@ -209,6 +353,26 @@ export const listContentResponseOneLiveUrlMax = 2000;
 
 export const listContentResponseOneSourceUrlMax = 2000;
 
+export const listContentResponseOneTranslationsKoTitleMax = 200;
+
+export const listContentResponseOneTranslationsKoSummaryMax = 1000;
+
+export const listContentResponseOneTranslationsKoBodyMax = 100000;
+
+export const listContentResponseOneTranslationsKoTagsItemMax = 60;
+
+export const listContentResponseOneTranslationsKoTagsMax = 20;
+
+export const listContentResponseOneTranslationsUzTitleMax = 200;
+
+export const listContentResponseOneTranslationsUzSummaryMax = 1000;
+
+export const listContentResponseOneTranslationsUzBodyMax = 100000;
+
+export const listContentResponseOneTranslationsUzTagsItemMax = 60;
+
+export const listContentResponseOneTranslationsUzTagsMax = 20;
+
 
 
 export const ListContentResponseItem = zod.object({
@@ -222,7 +386,21 @@ export const ListContentResponseItem = zod.object({
   "liveUrl": zod.string().max(listContentResponseOneLiveUrlMax),
   "sourceUrl": zod.string().max(listContentResponseOneSourceUrlMax),
   "published": zod.boolean(),
-  "featured": zod.boolean()
+  "featured": zod.boolean(),
+  "translations": zod.object({
+  "ko": zod.object({
+  "title": zod.string().max(listContentResponseOneTranslationsKoTitleMax).optional(),
+  "summary": zod.string().max(listContentResponseOneTranslationsKoSummaryMax).optional(),
+  "body": zod.string().max(listContentResponseOneTranslationsKoBodyMax).optional(),
+  "tags": zod.array(zod.string().max(listContentResponseOneTranslationsKoTagsItemMax)).max(listContentResponseOneTranslationsKoTagsMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "title": zod.string().max(listContentResponseOneTranslationsUzTitleMax).optional(),
+  "summary": zod.string().max(listContentResponseOneTranslationsUzSummaryMax).optional(),
+  "body": zod.string().max(listContentResponseOneTranslationsUzBodyMax).optional(),
+  "tags": zod.array(zod.string().max(listContentResponseOneTranslationsUzTagsItemMax)).max(listContentResponseOneTranslationsUzTagsMax).optional()
+}).optional()
+}).optional()
 }).and(zod.object({
   "id": zod.number().int(),
   "createdAt": zod.string(),
@@ -251,6 +429,26 @@ export const createContentBodyLiveUrlMax = 2000;
 
 export const createContentBodySourceUrlMax = 2000;
 
+export const createContentBodyTranslationsKoTitleMax = 200;
+
+export const createContentBodyTranslationsKoSummaryMax = 1000;
+
+export const createContentBodyTranslationsKoBodyMax = 100000;
+
+export const createContentBodyTranslationsKoTagsItemMax = 60;
+
+export const createContentBodyTranslationsKoTagsMax = 20;
+
+export const createContentBodyTranslationsUzTitleMax = 200;
+
+export const createContentBodyTranslationsUzSummaryMax = 1000;
+
+export const createContentBodyTranslationsUzBodyMax = 100000;
+
+export const createContentBodyTranslationsUzTagsItemMax = 60;
+
+export const createContentBodyTranslationsUzTagsMax = 20;
+
 
 
 export const CreateContentBody = zod.object({
@@ -264,7 +462,21 @@ export const CreateContentBody = zod.object({
   "liveUrl": zod.string().max(createContentBodyLiveUrlMax),
   "sourceUrl": zod.string().max(createContentBodySourceUrlMax),
   "published": zod.boolean(),
-  "featured": zod.boolean()
+  "featured": zod.boolean(),
+  "translations": zod.object({
+  "ko": zod.object({
+  "title": zod.string().max(createContentBodyTranslationsKoTitleMax).optional(),
+  "summary": zod.string().max(createContentBodyTranslationsKoSummaryMax).optional(),
+  "body": zod.string().max(createContentBodyTranslationsKoBodyMax).optional(),
+  "tags": zod.array(zod.string().max(createContentBodyTranslationsKoTagsItemMax)).max(createContentBodyTranslationsKoTagsMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "title": zod.string().max(createContentBodyTranslationsUzTitleMax).optional(),
+  "summary": zod.string().max(createContentBodyTranslationsUzSummaryMax).optional(),
+  "body": zod.string().max(createContentBodyTranslationsUzBodyMax).optional(),
+  "tags": zod.array(zod.string().max(createContentBodyTranslationsUzTagsItemMax)).max(createContentBodyTranslationsUzTagsMax).optional()
+}).optional()
+}).optional()
 })
 
 export const createContentResponseOneTitleMax = 200;
@@ -287,6 +499,26 @@ export const createContentResponseOneLiveUrlMax = 2000;
 
 export const createContentResponseOneSourceUrlMax = 2000;
 
+export const createContentResponseOneTranslationsKoTitleMax = 200;
+
+export const createContentResponseOneTranslationsKoSummaryMax = 1000;
+
+export const createContentResponseOneTranslationsKoBodyMax = 100000;
+
+export const createContentResponseOneTranslationsKoTagsItemMax = 60;
+
+export const createContentResponseOneTranslationsKoTagsMax = 20;
+
+export const createContentResponseOneTranslationsUzTitleMax = 200;
+
+export const createContentResponseOneTranslationsUzSummaryMax = 1000;
+
+export const createContentResponseOneTranslationsUzBodyMax = 100000;
+
+export const createContentResponseOneTranslationsUzTagsItemMax = 60;
+
+export const createContentResponseOneTranslationsUzTagsMax = 20;
+
 
 
 export const CreateContentResponse = zod.object({
@@ -300,7 +532,21 @@ export const CreateContentResponse = zod.object({
   "liveUrl": zod.string().max(createContentResponseOneLiveUrlMax),
   "sourceUrl": zod.string().max(createContentResponseOneSourceUrlMax),
   "published": zod.boolean(),
-  "featured": zod.boolean()
+  "featured": zod.boolean(),
+  "translations": zod.object({
+  "ko": zod.object({
+  "title": zod.string().max(createContentResponseOneTranslationsKoTitleMax).optional(),
+  "summary": zod.string().max(createContentResponseOneTranslationsKoSummaryMax).optional(),
+  "body": zod.string().max(createContentResponseOneTranslationsKoBodyMax).optional(),
+  "tags": zod.array(zod.string().max(createContentResponseOneTranslationsKoTagsItemMax)).max(createContentResponseOneTranslationsKoTagsMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "title": zod.string().max(createContentResponseOneTranslationsUzTitleMax).optional(),
+  "summary": zod.string().max(createContentResponseOneTranslationsUzSummaryMax).optional(),
+  "body": zod.string().max(createContentResponseOneTranslationsUzBodyMax).optional(),
+  "tags": zod.array(zod.string().max(createContentResponseOneTranslationsUzTagsItemMax)).max(createContentResponseOneTranslationsUzTagsMax).optional()
+}).optional()
+}).optional()
 }).and(zod.object({
   "id": zod.number().int(),
   "createdAt": zod.string(),
@@ -332,6 +578,26 @@ export const getContentResponseOneLiveUrlMax = 2000;
 
 export const getContentResponseOneSourceUrlMax = 2000;
 
+export const getContentResponseOneTranslationsKoTitleMax = 200;
+
+export const getContentResponseOneTranslationsKoSummaryMax = 1000;
+
+export const getContentResponseOneTranslationsKoBodyMax = 100000;
+
+export const getContentResponseOneTranslationsKoTagsItemMax = 60;
+
+export const getContentResponseOneTranslationsKoTagsMax = 20;
+
+export const getContentResponseOneTranslationsUzTitleMax = 200;
+
+export const getContentResponseOneTranslationsUzSummaryMax = 1000;
+
+export const getContentResponseOneTranslationsUzBodyMax = 100000;
+
+export const getContentResponseOneTranslationsUzTagsItemMax = 60;
+
+export const getContentResponseOneTranslationsUzTagsMax = 20;
+
 
 
 export const GetContentResponse = zod.object({
@@ -345,7 +611,21 @@ export const GetContentResponse = zod.object({
   "liveUrl": zod.string().max(getContentResponseOneLiveUrlMax),
   "sourceUrl": zod.string().max(getContentResponseOneSourceUrlMax),
   "published": zod.boolean(),
-  "featured": zod.boolean()
+  "featured": zod.boolean(),
+  "translations": zod.object({
+  "ko": zod.object({
+  "title": zod.string().max(getContentResponseOneTranslationsKoTitleMax).optional(),
+  "summary": zod.string().max(getContentResponseOneTranslationsKoSummaryMax).optional(),
+  "body": zod.string().max(getContentResponseOneTranslationsKoBodyMax).optional(),
+  "tags": zod.array(zod.string().max(getContentResponseOneTranslationsKoTagsItemMax)).max(getContentResponseOneTranslationsKoTagsMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "title": zod.string().max(getContentResponseOneTranslationsUzTitleMax).optional(),
+  "summary": zod.string().max(getContentResponseOneTranslationsUzSummaryMax).optional(),
+  "body": zod.string().max(getContentResponseOneTranslationsUzBodyMax).optional(),
+  "tags": zod.array(zod.string().max(getContentResponseOneTranslationsUzTagsItemMax)).max(getContentResponseOneTranslationsUzTagsMax).optional()
+}).optional()
+}).optional()
 }).and(zod.object({
   "id": zod.number().int(),
   "createdAt": zod.string(),
@@ -377,6 +657,26 @@ export const updateContentBodyLiveUrlMax = 2000;
 
 export const updateContentBodySourceUrlMax = 2000;
 
+export const updateContentBodyTranslationsKoTitleMax = 200;
+
+export const updateContentBodyTranslationsKoSummaryMax = 1000;
+
+export const updateContentBodyTranslationsKoBodyMax = 100000;
+
+export const updateContentBodyTranslationsKoTagsItemMax = 60;
+
+export const updateContentBodyTranslationsKoTagsMax = 20;
+
+export const updateContentBodyTranslationsUzTitleMax = 200;
+
+export const updateContentBodyTranslationsUzSummaryMax = 1000;
+
+export const updateContentBodyTranslationsUzBodyMax = 100000;
+
+export const updateContentBodyTranslationsUzTagsItemMax = 60;
+
+export const updateContentBodyTranslationsUzTagsMax = 20;
+
 
 
 export const UpdateContentBody = zod.object({
@@ -390,7 +690,21 @@ export const UpdateContentBody = zod.object({
   "liveUrl": zod.string().max(updateContentBodyLiveUrlMax),
   "sourceUrl": zod.string().max(updateContentBodySourceUrlMax),
   "published": zod.boolean(),
-  "featured": zod.boolean()
+  "featured": zod.boolean(),
+  "translations": zod.object({
+  "ko": zod.object({
+  "title": zod.string().max(updateContentBodyTranslationsKoTitleMax).optional(),
+  "summary": zod.string().max(updateContentBodyTranslationsKoSummaryMax).optional(),
+  "body": zod.string().max(updateContentBodyTranslationsKoBodyMax).optional(),
+  "tags": zod.array(zod.string().max(updateContentBodyTranslationsKoTagsItemMax)).max(updateContentBodyTranslationsKoTagsMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "title": zod.string().max(updateContentBodyTranslationsUzTitleMax).optional(),
+  "summary": zod.string().max(updateContentBodyTranslationsUzSummaryMax).optional(),
+  "body": zod.string().max(updateContentBodyTranslationsUzBodyMax).optional(),
+  "tags": zod.array(zod.string().max(updateContentBodyTranslationsUzTagsItemMax)).max(updateContentBodyTranslationsUzTagsMax).optional()
+}).optional()
+}).optional()
 })
 
 export const updateContentResponseOneTitleMax = 200;
@@ -413,6 +727,26 @@ export const updateContentResponseOneLiveUrlMax = 2000;
 
 export const updateContentResponseOneSourceUrlMax = 2000;
 
+export const updateContentResponseOneTranslationsKoTitleMax = 200;
+
+export const updateContentResponseOneTranslationsKoSummaryMax = 1000;
+
+export const updateContentResponseOneTranslationsKoBodyMax = 100000;
+
+export const updateContentResponseOneTranslationsKoTagsItemMax = 60;
+
+export const updateContentResponseOneTranslationsKoTagsMax = 20;
+
+export const updateContentResponseOneTranslationsUzTitleMax = 200;
+
+export const updateContentResponseOneTranslationsUzSummaryMax = 1000;
+
+export const updateContentResponseOneTranslationsUzBodyMax = 100000;
+
+export const updateContentResponseOneTranslationsUzTagsItemMax = 60;
+
+export const updateContentResponseOneTranslationsUzTagsMax = 20;
+
 
 
 export const UpdateContentResponse = zod.object({
@@ -426,7 +760,21 @@ export const UpdateContentResponse = zod.object({
   "liveUrl": zod.string().max(updateContentResponseOneLiveUrlMax),
   "sourceUrl": zod.string().max(updateContentResponseOneSourceUrlMax),
   "published": zod.boolean(),
-  "featured": zod.boolean()
+  "featured": zod.boolean(),
+  "translations": zod.object({
+  "ko": zod.object({
+  "title": zod.string().max(updateContentResponseOneTranslationsKoTitleMax).optional(),
+  "summary": zod.string().max(updateContentResponseOneTranslationsKoSummaryMax).optional(),
+  "body": zod.string().max(updateContentResponseOneTranslationsKoBodyMax).optional(),
+  "tags": zod.array(zod.string().max(updateContentResponseOneTranslationsKoTagsItemMax)).max(updateContentResponseOneTranslationsKoTagsMax).optional()
+}).optional(),
+  "uz": zod.object({
+  "title": zod.string().max(updateContentResponseOneTranslationsUzTitleMax).optional(),
+  "summary": zod.string().max(updateContentResponseOneTranslationsUzSummaryMax).optional(),
+  "body": zod.string().max(updateContentResponseOneTranslationsUzBodyMax).optional(),
+  "tags": zod.array(zod.string().max(updateContentResponseOneTranslationsUzTagsItemMax)).max(updateContentResponseOneTranslationsUzTagsMax).optional()
+}).optional()
+}).optional()
 }).and(zod.object({
   "id": zod.number().int(),
   "createdAt": zod.string(),

@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { ContentInputKind } from './contentInputKind';
+import type { ContentInputTranslations } from './contentInputTranslations';
 
 export interface ContentInput {
   kind: ContentInputKind;
@@ -40,4 +41,5 @@ export interface ContentInput {
   sourceUrl: string;
   published: boolean;
   featured: boolean;
+  translations?: ContentInputTranslations;
 }

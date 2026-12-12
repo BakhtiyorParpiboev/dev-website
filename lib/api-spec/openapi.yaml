@@ -220,6 +220,21 @@ components:
         linkedinUrl: { type: string, maxLength: 2000 }
         resumeUrl: { type: string, maxLength: 2000 }
         portfolioUrl: { type: string, maxLength: 2000 }
+        translations:
+          type: object
+          properties:
+            ko: { $ref: "#/components/schemas/ProfileLocale" }
+            uz: { $ref: "#/components/schemas/ProfileLocale" }
+    ProfileLocale:
+      type: object
+      properties:
+        headline: { type: string, maxLength: 120 }
+        intro: { type: string, maxLength: 1000 }
+        about: { type: string, maxLength: 10000 }
+        focusTitle: { type: string, maxLength: 200 }
+        focusDescription: { type: string, maxLength: 3000 }
+        resumeUrl: { type: string, maxLength: 2000 }
+        portfolioUrl: { type: string, maxLength: 2000 }
     ContentInput:
       type: object
       required: [kind, title, slug, summary, body, tags, imageUrl, liveUrl, sourceUrl, published, featured]
@@ -235,6 +250,18 @@ components:
         sourceUrl: { type: string, maxLength: 2000 }
         published: { type: boolean }
         featured: { type: boolean }
+        translations:
+          type: object
+          properties:
+            ko: { $ref: "#/components/schemas/ContentLocale" }
+            uz: { $ref: "#/components/schemas/ContentLocale" }
+    ContentLocale:
+      type: object
+      properties:
+        title: { type: string, maxLength: 200 }
+        summary: { type: string, maxLength: 1000 }
+        body: { type: string, maxLength: 100000 }
+        tags: { type: array, maxItems: 20, items: { type: string, maxLength: 60 } }
     Content:
       allOf:
         - { $ref: "#/components/schemas/ContentInput" }

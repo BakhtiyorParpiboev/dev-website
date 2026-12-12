@@ -1,3 +1,4 @@
+import { localizeContent } from "@/lib/localized-content";
 import { usePreferences } from "@/lib/preferences";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
@@ -12,15 +13,15 @@ export default function ContentDetail({ kind }: { kind: "project" | "blog" }) {
   const { t, language } = usePreferences();
   const { slug = "" } = useParams<{ slug: string }>();
   const q = useGetContent(slug);
-  const item = q.data && q.data.kind === kind ? q.data : undefined;
+  const item = q.data && q.data.kind === kind ? localizeContent(q.data, language) : undefined;
   const gallery = kind === "project" ? projectGalleries[slug] : undefined;
   const base = kind === "project" ? "/projects" : "/blog";
   const isNotFound = q.error instanceof Error && "status" in q.error && q.error.status === 404;
   const hasLoadError = q.isError && !isNotFound;
   const isMissing = !q.isLoading && !q.isError && !item;
   useSeo({
-    title: item?.title ?? (kind === "project" ? "Project" : "Post"),
-    description: item?.summary || "Work and writing by Parpiboev Bakhtiyor, software engineer.",
+    title: item?.title ?? t(kind === "project" ? "Project" : "Post"),
+    description: item?.summary || t("Work and writing by Parpiboev Bakhtiyor, software engineer."),
     path: `${base}/${slug}`,
     type: kind === "blog" ? "article" : "website",
     // A temporary API/network failure must not deindex a published article.

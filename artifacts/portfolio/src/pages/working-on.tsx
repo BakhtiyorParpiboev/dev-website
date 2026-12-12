@@ -1,3 +1,4 @@
+import { localizeProfile } from "@/lib/localized-content";
 import { usePreferences } from "@/lib/preferences";
 import { useGetProfile } from "@workspace/api-client-react";
 import { Link } from "wouter";
@@ -7,10 +8,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useSeo } from "@/lib/seo";
 
 export default function WorkingOn() {
-  const { t } = usePreferences();
-  useSeo({ title: "Working on", description: "Current focus and ongoing explorations by Parpiboev Bakhtiyor, software engineer.", path: "/working-on" });
+  const { t, language } = usePreferences();
+  useSeo({ title: t("Working on"), description: t("Current focus and ongoing explorations by Parpiboev Bakhtiyor, software engineer."), path: "/working-on" });
   const profileQ = useGetProfile();
-  const profile = profileQ.data;
+  const profile = localizeProfile(profileQ.data, language);
 
   return (
     <PublicShell>

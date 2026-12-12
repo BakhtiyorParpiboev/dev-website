@@ -7,6 +7,7 @@ export const contentTable = pgTable("portfolio_content", {
   slug: text("slug").notNull().unique(),
   summary: text("summary").notNull(),
   body: text("body").notNull(),
+  translations: jsonb("translations").$type<Partial<Record<"ko" | "uz", { title?: string; summary?: string; body?: string; tags?: string[] }>>>().notNull().default({}),
   tags: jsonb("tags").$type<string[]>().notNull(),
   imageUrl: text("image_url").notNull().default(""),
   liveUrl: text("live_url").notNull().default(""),
@@ -19,7 +20,7 @@ export const contentTable = pgTable("portfolio_content", {
 
 export const profileTable = pgTable("portfolio_profile", {
   id: integer("id").primaryKey(),
-  data: jsonb("data").$type<Record<string, string>>().notNull(),
+  data: jsonb("data").$type<Record<string, unknown>>().notNull(),
 });
 
 export const visitorMessagesTable = pgTable("visitor_messages", {

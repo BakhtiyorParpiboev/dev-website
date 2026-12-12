@@ -3,4 +3,4 @@ export const aboutImage = {
   src: "images/about-portfolio.png",
   alt: "Parpiboev Bakhtiyor smiling in a navy polo shirt",
   objectPosition: "center",
-};
+} as const;

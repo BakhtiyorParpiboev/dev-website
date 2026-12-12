@@ -34,6 +34,7 @@ router.get("/profile", async (_req, res) => {
 router.put("/profile", requireOwner, async (req, res) => {
   const parsed = UpdateProfileBody.safeParse(req.body);
   if (!parsed.success || !validUrls(parsed.data) ||
+    !Object.values(parsed.data.translations ?? {}).every((locale) => !locale || validUrls(locale)) ||
     (parsed.data.email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parsed.data.email))) {
     res.status(400).json({ error: "Enter valid profile fields, an email address, and HTTPS URLs (or leave optional fields blank)." }); return;
   }

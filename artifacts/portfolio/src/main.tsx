@@ -1,3 +1,4 @@
+import { PreferencesProvider } from "@/lib/preferences";
 import { createRoot } from 'react-dom/client';
 
 import App from './App';
@@ -11,7 +12,9 @@ createRoot(document.getElementById('root')!, {
     console.error(error, errorInfo.componentStack);
   },
 }).render(
-  <ErrorBoundary>
-    <App />
-  </ErrorBoundary>,
+  <PreferencesProvider>
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  </PreferencesProvider>,
 );

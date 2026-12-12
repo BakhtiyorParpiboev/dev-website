@@ -1,5 +1,7 @@
-export type ProjectSlide = { src: string; title: string };
-export type ProjectGallery = { note: string; slides: ProjectSlide[] };
+import type { Message } from "./translations";
+
+export type ProjectSlide = { src: string; title: Message };
+export type ProjectGallery = { note: Message; slides: ProjectSlide[] };
 
 // Public walkthrough assets supplied by the project owner.
 export const projectGalleries: Record<string, ProjectGallery> = {

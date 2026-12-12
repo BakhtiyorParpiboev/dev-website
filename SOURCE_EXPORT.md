@@ -96,6 +96,8 @@ pnpm --filter @workspace/api-server run build
 
 The frontend output is `artifacts/portfolio/dist/public`, including generated `seo/*.html` metadata shells and a custom `404.html`. These shells contain metadata, not server-rendered article text. On another domain, update both origin variables and the static `public/robots.txt` sitemap URL together. The API entry point is `artifacts/api-server/dist/index.mjs`. Build output is ignored by Git.
 
+When upgrading an existing database for translated content, apply [the content translations migration](lib/db/migrations/001_content_translations.sql) before deploying the new API. The migration adds an empty translations object to existing content rows.
+
 ## Editing content
 
 Visit `/admin`, authenticate with the configured owner's email, and verify it. Use the editor for projects, blog posts, profile text, current focus, social/contact links, and document URLs. Other accounts must remain unable to edit.

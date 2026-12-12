@@ -1,3 +1,4 @@
+import { usePreferences } from "@/lib/preferences";
 import {
   Toast,
   ToastClose,
@@ -9,10 +10,11 @@ import {
 import { useToast } from '@/hooks/use-toast';
 
 export function Toaster() {
+  const { t } = usePreferences();
   const { toasts } = useToast();
 
   return (
-    <ToastProvider>
+    <ToastProvider label={t("Notifications")}>
       {toasts.map(function ({ id, title, description, action, ...props }) {
         return (
           <Toast key={id} {...props}>
@@ -23,7 +25,7 @@ export function Toaster() {
               )}
             </div>
             {action}
-            <ToastClose />
+            <ToastClose aria-label={t("Close")} />
           </Toast>
         );
       })}

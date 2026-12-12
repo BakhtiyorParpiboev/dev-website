@@ -5,7 +5,7 @@ import { useSeo } from "@/lib/seo";
 
 export default function NotFound() {
   const { t } = usePreferences();
-  useSeo({ title: "Page not found", description: "This page doesn't exist.", noindex: true });
+  useSeo({ title: t("Page not found"), description: t("This page doesn't exist."), noindex: true });
   return (
     <PublicShell>
       <section className="mx-auto flex min-h-[80dvh] max-w-[1240px] flex-col justify-center px-5 md:px-8">

@@ -1,3 +1,4 @@
+import { localizeContent, localizeProfile } from "@/lib/localized-content";
 import { usePreferences } from "@/lib/preferences";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
@@ -11,12 +12,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { aboutImage } from "@/lib/about-image";
 
 function AboutImage() {
+  const { t } = usePreferences();
   const [failed, setFailed] = useState(false);
   const base = import.meta.env.BASE_URL;
   return <div className="about-media">
     <img
       src={`${base}${failed ? "images/about-workspace.svg" : aboutImage.src}`}
-      alt={failed ? "" : aboutImage.alt}
+      alt={failed ? "" : t(aboutImage.alt)}
       width="800" height="880" loading="lazy" decoding="async"
       style={{ objectPosition: failed ? "center" : aboutImage.objectPosition }}
       onError={() => setFailed(true)}
@@ -25,19 +27,20 @@ function AboutImage() {
 }
 
 function DocButton({ label, url, primary, onMissing }: { label: "Resume" | "Portfolio"; url?: string; primary?: boolean; onMissing: () => void }) {
-  const { t } = usePreferences();
+  const { t, language } = usePreferences();
   const cls = primary
     ? "bg-foreground text-background hover:-translate-y-0.5"
     : "border border-foreground/15 bg-background/60 backdrop-blur hover:-translate-y-0.5 hover:border-foreground/35";
+  const bundledPdf = url === `${import.meta.env.BASE_URL}${label.toLowerCase()}.pdf`;
   const inner = (
     <>
       <FileText aria-hidden="true" className="h-4 w-4 opacity-70" />
-      {t(label)}
+      {t(label)}{bundledPdf && language !== "ko" ? ` (${t("Korean PDF")})` : ""}
       <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </>
   );
   if (url) {
-    return <a href={url} target="_blank" rel="noopener noreferrer" data-testid={`button-${label.toLowerCase()}`} className={`group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium transition-[transform,border-color,background-color] duration-300 ${cls}`}>{inner}</a>;
+    return <a href={url} hrefLang={bundledPdf ? "ko" : undefined} target="_blank" rel="noopener noreferrer" data-testid={`button-${label.toLowerCase()}`} className={`group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium transition-[transform,border-color,background-color] duration-300 ${cls}`}>{inner}</a>;
   }
   return <button type="button" onClick={onMissing} data-testid={`button-${label.toLowerCase()}`} className={`group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium transition-[transform,border-color,background-color] duration-300 ${cls}`}>{inner}</button>;
 }
@@ -106,12 +109,12 @@ function Hero({ profile, loading }: { profile?: Profile; loading: boolean }) {
           <DocButton
             primary
             label="Resume"
-            url={`${import.meta.env.BASE_URL}resume.pdf`}
+            url={profile?.resumeUrl || `${import.meta.env.BASE_URL}resume.pdf`}
             onMissing={() => setMissing(true)}
           />
           <DocButton
             label="Portfolio"
-            url={`${import.meta.env.BASE_URL}portfolio.pdf`}
+            url={profile?.portfolioUrl || `${import.meta.env.BASE_URL}portfolio.pdf`}
             onMissing={() => setMissing(true)}
           />
         </div>
@@ -215,11 +218,11 @@ function ErrorLine({ onRetry }: { onRetry: () => void }) {
 }
 
 export default function Home() {
-  const { t } = usePreferences();
-  useSeo({ title: "Parpiboev Bakhtiyor", description: "Parpiboev Bakhtiyor is a software engineer building full-stack applications with AI integrations. Offering Software Design, backend architectures, from zero to deployment.", path: "/" });
+  const { t, language } = usePreferences();
+  useSeo({ title: "Parpiboev Bakhtiyor", description: t("Parpiboev Bakhtiyor is a software engineer building full-stack applications with AI integrations. Offering Software Design, backend architectures, from zero to deployment."), path: "/" });
   const profileQ = useGetProfile();
   const projectsQ = useListContent({ kind: "project" });
-  const profile = profileQ.data;
+  const profile = localizeProfile(profileQ.data, language);
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -268,7 +271,7 @@ export default function Home() {
         {projectsQ.isLoading ? <ListSkeleton /> : projectsQ.isError ? <ErrorLine onRetry={() => projectsQ.refetch()} /> : projects.length === 0 ? (
           <p className="border-t border-border py-10 text-muted-foreground">{t("No projects published yet.")}</p>
         ) : (
-          <ul className="project-list">{projects.map((p, i) => <ProjectRow key={p.id} p={p} i={i} />)}</ul>
+          <ul className="project-list">{projects.map((p, i) => <ProjectRow key={p.id} p={localizeContent(p, language)} i={i} />)}</ul>
         )}
         <Reveal className="mt-10">
           <Link href="/projects" data-testid="link-all-projects" className="group inline-flex items-center gap-2 text-[15px] font-medium">{t("All projects")} <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>

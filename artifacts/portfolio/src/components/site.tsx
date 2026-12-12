@@ -163,12 +163,6 @@ export function SiteFooter() {
 
 export function PublicShell({ children }: { children: ReactNode }) {
   const { t, language, theme } = usePreferences();
-  useEffect(() => {
-    const root = document.documentElement;
-    const previous = root.lang;
-    root.lang = language;
-    return () => { root.lang = previous; };
-  }, [language]);
 
   return (
     <div lang={language} className={`public-site flex min-h-[100dvh] flex-col bg-background text-foreground ${theme === "dark" ? "dark" : ""}`}>

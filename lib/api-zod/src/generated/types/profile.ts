@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { ProfileTranslations } from './profileTranslations';
 
 export interface Profile {
   /**
@@ -35,4 +36,5 @@ export interface Profile {
   resumeUrl: string;
   /** @maxLength 2000 */
   portfolioUrl: string;
+  translations?: ProfileTranslations;
 }

@@ -42,6 +42,28 @@ export interface AdminSession {
   ownerConfigured: boolean;
 }
 
+export interface ProfileLocale {
+  /** @maxLength 120 */
+  headline?: string;
+  /** @maxLength 1000 */
+  intro?: string;
+  /** @maxLength 10000 */
+  about?: string;
+  /** @maxLength 200 */
+  focusTitle?: string;
+  /** @maxLength 3000 */
+  focusDescription?: string;
+  /** @maxLength 2000 */
+  resumeUrl?: string;
+  /** @maxLength 2000 */
+  portfolioUrl?: string;
+}
+
+export type ProfileTranslations = {
+  ko?: ProfileLocale;
+  uz?: ProfileLocale;
+};
+
 export interface Profile {
   /**
      * @minLength 1
@@ -71,6 +93,7 @@ export interface Profile {
   resumeUrl: string;
   /** @maxLength 2000 */
   portfolioUrl: string;
+  translations?: ProfileTranslations;
 }
 
 export type ContentInputKind = typeof ContentInputKind[keyof typeof ContentInputKind];
@@ -80,6 +103,25 @@ export const ContentInputKind = {
   project: 'project',
   blog: 'blog',
 } as const;
+
+export interface ContentLocale {
+  /** @maxLength 200 */
+  title?: string;
+  /** @maxLength 1000 */
+  summary?: string;
+  /** @maxLength 100000 */
+  body?: string;
+  /**
+     * @maxItems 20
+     * @items.maxLength 60
+     */
+  tags?: string[];
+}
+
+export type ContentInputTranslations = {
+  ko?: ContentLocale;
+  uz?: ContentLocale;
+};
 
 export interface ContentInput {
   kind: ContentInputKind;
@@ -114,6 +156,7 @@ export interface ContentInput {
   sourceUrl: string;
   published: boolean;
   featured: boolean;
+  translations?: ContentInputTranslations;
 }
 
 export type Content = ContentInput & {

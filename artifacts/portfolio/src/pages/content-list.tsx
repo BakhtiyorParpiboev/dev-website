@@ -1,3 +1,4 @@
+import { localizeContent } from "@/lib/localized-content";
 import { usePreferences } from "@/lib/preferences";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowUpRight, Layers3 } from "lucide-react";
@@ -10,13 +11,13 @@ export default function ContentList({ kind }: { kind: "project" | "blog" }) {
   const { t, language } = usePreferences();
   const isProject = kind === "project";
   useSeo({
-    title: isProject ? "Projects" : "Blog",
-    description: isProject ? "Full-stack and AI-integrated projects by Parpiboev Bakhtiyor, software engineer." : "Writing by Parpiboev Bakhtiyor on building full-stack software and AI integrations.",
+    title: t(isProject ? "Projects" : "Blog"),
+    description: t(isProject ? "Full-stack and AI-integrated projects by Parpiboev Bakhtiyor, software engineer." : "Writing by Parpiboev Bakhtiyor on building full-stack software and AI integrations."),
     path: isProject ? "/projects" : "/blog",
   });
   const q = useListContent({ kind });
   const base = isProject ? "/projects" : "/blog";
-  const items = q.data ?? [];
+  const items = (q.data ?? []).map((item) => localizeContent(item, language));
 
   return (
     <PublicShell>

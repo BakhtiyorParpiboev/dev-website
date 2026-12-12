@@ -10,7 +10,7 @@ import WorkingOn from "@/pages/working-on";
 import TalkWithMe from "@/pages/talk-with-me";
 import ContentList from "@/pages/content-list";
 import ContentDetail from "@/pages/content-detail";
-import { PreferencesProvider } from "@/lib/preferences";
+import { usePreferences } from "@/lib/preferences";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: false } } });
 
@@ -31,6 +31,7 @@ function ScrollTop() {
 }
 
 function Routes() {
+  const { t } = usePreferences();
   const [isAdmin] = useRoute("/admin");
   const [isSignIn] = useRoute("/sign-in/*?");
   const [isSignUp] = useRoute("/sign-up/*?");
@@ -39,7 +40,7 @@ function Routes() {
     return (
       <RoutedErrorBoundary>
         <ScrollTop />
-        <Suspense fallback={<p role="status" className="p-8 text-center">Loading owner tools…</p>}>
+        <Suspense fallback={<p role="status" className="p-8 text-center">{t("Loading owner tools…")}</p>}>
           <OwnerRoutes />
         </Suspense>
       </RoutedErrorBoundary>
@@ -68,9 +69,7 @@ function App() {
     <WouterRouter base={basePath}>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <PreferencesProvider>
-            <Routes />
-          </PreferencesProvider>
+          <Routes />
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>

@@ -1,3 +1,4 @@
+import { usePreferences, type Message } from "@/lib/preferences";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { ClerkProvider, SignIn, SignUp, useClerk } from "@clerk/react";
@@ -73,13 +74,14 @@ const clerkAppearance = {
   },
 };
 
-function AuthLayout({ children, title }: { children: ReactNode; title: string }) {
-  useSeo({ title, description: "Owner sign-in for the portfolio of Parpiboev Bakhtiyor.", noindex: true });
+function AuthLayout({ children, title }: { children: ReactNode; title: Message }) {
+  const { t } = usePreferences();
+  useSeo({ title: t(title), description: t("Owner sign-in for the portfolio of Parpiboev Bakhtiyor."), noindex: true });
   return (
     <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-background px-4 py-16">
       <a href={`${basePath}/`} className="absolute left-5 top-5 text-sm text-muted-foreground hover:text-foreground md:left-8">Parpiboev Bakhtiyor</a>
       {children}
-      <p className="mt-8 max-w-sm text-center text-xs text-muted-foreground">Sign-in is only for the site owner. All projects and writing are public.</p>
+      <p className="mt-8 max-w-sm text-center text-xs text-muted-foreground">{t("Sign-in is only for the site owner. All projects and writing are public.")}</p>
     </div>
   );
 }
@@ -120,6 +122,7 @@ function ClerkQueryClientCacheInvalidator() {
 }
 
 export default function OwnerRoutes() {
+  const { t } = usePreferences();
   const [, setLocation] = useLocation();
   const publicQueryClient = useQueryClient();
   const [ownerQueryClient] = useState(() => new QueryClient({
@@ -138,8 +141,16 @@ export default function OwnerRoutes() {
       signInUrl={`${basePath}/sign-in`}
       signUpUrl={`${basePath}/sign-up`}
       localization={{
-        signIn: { start: { title: "Owner sign-in", subtitle: "Manage projects, writing, and profile" } },
-        signUp: { start: { title: "Create an account", subtitle: "Only the configured owner can edit content" } },
+        formButtonPrimary: t("Continue"),
+        formFieldLabel__emailAddress: t("Email"),
+        formFieldLabel__password: t("Password"),
+        formFieldLabel__firstName: t("First name"),
+        formFieldLabel__lastName: t("Last name"),
+        formFieldLabel__emailAddress_username: t("Email or username"),
+        dividerText: t("or"),
+        socialButtonsBlockButton: t("Continue with {{provider|titleize}}"),
+        signIn: { start: { title: t("Owner sign-in"), subtitle: t("Manage projects, writing, and profile"), actionText: t("New here?"), actionLink: t("Create account") } },
+        signUp: { start: { title: t("Create an account"), subtitle: t("Only the configured owner can edit content"), actionText: t("Already have an account?"), actionLink: t("Sign in") } },
       }}
       routerPush={(to) => setLocation(stripBase(to))}
       routerReplace={(to) => setLocation(stripBase(to), { replace: true })}

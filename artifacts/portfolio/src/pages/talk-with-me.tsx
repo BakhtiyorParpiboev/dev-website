@@ -39,7 +39,7 @@ function MessageForm() {
   }, [notice, navigate]);
 
   return (
-    <form className="contact-form" onSubmit={(event) => {
+    <form className="contact-form" noValidate onSubmit={(event) => {
       event.preventDefault();
       if (send.isPending || notice?.kind === "success") return;
       if (!name.trim() || !message.trim()) {
@@ -48,7 +48,12 @@ function MessageForm() {
       setNotice(null);
       send.mutate({ data: { name: name.trim(), message: message.trim(), website } }, {
         onSuccess: () => { setName(""); setMessage(""); setWebsite(""); setNotice({ text: "Your message has been sent. Taking you back home…", kind: "success" }); },
-        onError: () => setNotice({ text: "Your message couldn't be sent. Please try again or use email.", kind: "error" }),
+        onError: (error) => setNotice({
+          text: error.status === 429
+            ? "Too many messages. Please try again later."
+            : "Your message couldn't be sent. Please try again or use email.",
+          kind: "error",
+        }),
       });
     }}>
       <label htmlFor="visitor-name">{t("Your name")}</label>
@@ -56,7 +61,7 @@ function MessageForm() {
       <label htmlFor="visitor-message">{t("Your message")}</label>
       <textarea id="visitor-message" name="message" rows={4} maxLength={2000} required value={message} onChange={(event) => setMessage(event.target.value)} placeholder={t("Share your thoughts…")} />
       <div className="contact-form-trap" aria-hidden="true">
-        <label htmlFor="visitor-website">Website</label><input id="visitor-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+        <label htmlFor="visitor-website">{t("Website")}</label><input id="visitor-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
       </div>
       <div className="contact-form-footer">
         <button type="submit" disabled={send.isPending || notice?.kind === "success"}>{send.isPending ? t("Sending…") : notice?.kind === "success" ? t("Message sent") : t("Send message")}<ArrowUpRight aria-hidden="true" size={16} /></button>
@@ -69,7 +74,7 @@ function MessageForm() {
 
 export default function TalkWithMe() {
   const { t } = usePreferences();
-  useSeo({ title: "Let's talk", description: "Get in touch with Parpiboev Bakhtiyor about projects, opportunities, or ideas.", path: "/talkwithme" });
+  useSeo({ title: t("Let's talk"), description: t("Get in touch with Parpiboev Bakhtiyor about projects, opportunities, or ideas."), path: "/talkwithme" });
   const profileQ = useGetProfile();
   const profile = profileQ.data;
   const hasContact = !!(profile?.email || profile?.githubUrl || profile?.linkedinUrl);
