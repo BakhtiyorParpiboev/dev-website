@@ -153,6 +153,7 @@ export function SiteFooter() {
           <Link href="/blog" className="link-underline hover:text-foreground">{t("Blog")}</Link>
           <button type="button" onClick={() => go("about")} className="link-underline hover:text-foreground">{t("About")}</button>
           <Link href="/working-on" className="link-underline hover:text-foreground">{t("Working on")}</Link>
+          <a href="https://github.com/BakhtiyorParpiboev" rel="me" className="link-underline hover:text-foreground" aria-label="Bakhtiyor Parpiboev on GitHub">GitHub</a>
           <Link href="/talkwithme" className="link-underline hover:text-foreground">{t("Contact")}</Link>
           <Link href="/admin" className="link-underline hover:text-foreground" data-testid="link-admin">{t("Owner")}</Link>
         </nav>
