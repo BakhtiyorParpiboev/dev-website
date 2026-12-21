@@ -1,5 +1,7 @@
 # Bakhtiyor's portfolio
 
+[Live portfolio](https://bakhtiyor.me/) · [Bakhtiyor Parpiboev on GitHub](https://github.com/BakhtiyorParpiboev)
+
 A software engineer's portfolio built with React, TypeScript, and Vite, with an Express API, PostgreSQL content, and a Clerk-protected owner editor.
 
 ## Features
