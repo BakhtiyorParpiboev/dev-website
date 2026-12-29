@@ -15,7 +15,7 @@ seoRouter.get("/sitemap.xml", async (_req, res) => {
     kind: contentTable.kind, slug: contentTable.slug, updatedAt: contentTable.updatedAt,
   }).from(contentTable).where(eq(contentTable.published, true));
   const urls = [
-    ...["/", "/projects", "/blog", "/working-on"].map(path => `<url><loc>${escapeXml(origin + path)}</loc></url>`),
+    ...["/", "/projects", "/blog", "/working-on", "/playground", "/playground/word-bubbles"].map(path => `<url><loc>${escapeXml(origin + path)}</loc></url>`),
     ...rows.map(row => `<url><loc>${escapeXml(`${origin}/${row.kind === "project" ? "projects" : "blog"}/${encodeURIComponent(row.slug)}`)}</loc><lastmod>${new Date(row.updatedAt).toISOString()}</lastmod></url>`),
   ];
   res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>`);
@@ -25,5 +25,5 @@ seoRouter.get("/sitemap.xml", async (_req, res) => {
 // Allow public API resources needed to render pages; private endpoints remain
 // server-authorized. Auth pages must be crawlable to expose their noindex rule.
 seoRouter.get("/robots.txt", (_req, res) => {
-  res.type("text/plain").send(`User-agent: *\nAllow: /\nDisallow: /api/\nAllow: /api/profile\nAllow: /api/content\nAllow: /api/images/\n\nSitemap: ${canonicalOrigin()}/sitemap.xml\n`);
+  res.type("text/plain").send(`User-agent: *\nAllow: /\nDisallow: /api/\nAllow: /api/profile\nAllow: /api/content\nAllow: /api/images/\nAllow: /api/playground/\n\nSitemap: ${canonicalOrigin()}/sitemap.xml\n`);
 });

@@ -158,6 +158,67 @@ paths:
       operationId: deleteContent
       responses:
         "204": { description: Deleted }
+  /playground/words:
+    get:
+      operationId: listPlaygroundWords
+      summary: List Word Bubbles terms, oldest first
+      responses:
+        "200":
+          description: All saved words
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/PlaygroundWord" } }
+    post:
+      operationId: createPlaygroundWord
+      summary: Add a word (verified owner only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlaygroundWordInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlaygroundWord" }
+        "400": { description: Invalid word }
+        "401": { description: Sign-in required }
+        "403": { description: Owner access required }
+        "409": { description: A word with this name already exists }
+        "415": { description: Request body must be JSON }
+  /playground/words/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer, minimum: 1, maximum: 2147483647 } }
+    put:
+      operationId: updatePlaygroundWord
+      summary: Edit a word (verified owner only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlaygroundWordInput" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlaygroundWord" }
+        "400": { description: Invalid word }
+        "401": { description: Sign-in required }
+        "403": { description: Owner access required }
+        "404": { description: Word not found }
+        "409": { description: A word with this name already exists }
+        "415": { description: Request body must be JSON }
+    delete:
+      operationId: deletePlaygroundWord
+      summary: Delete a word (verified owner only)
+      responses:
+        "204": { description: Deleted }
+        "400": { description: Invalid word id }
+        "401": { description: Sign-in required }
+        "403": { description: Owner access required }
+        "404": { description: Word not found }
   /healthz:
     get:
       operationId: healthCheck
@@ -265,6 +326,21 @@ components:
     Content:
       allOf:
         - { $ref: "#/components/schemas/ContentInput" }
+        - type: object
+          required: [id, createdAt, updatedAt]
+          properties:
+            id: { type: integer }
+            createdAt: { type: string }
+            updatedAt: { type: string }
+    PlaygroundWordInput:
+      type: object
+      required: [name, description]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 60 }
+        description: { type: string, minLength: 1, maxLength: 1000 }
+    PlaygroundWord:
+      allOf:
+        - { $ref: "#/components/schemas/PlaygroundWordInput" }
         - type: object
           required: [id, createdAt, updatedAt]
           properties:

@@ -31,4 +31,4 @@ const homeShell = await readFile(new URL('seo/home.html', root), 'utf8');
 assert.equal(homeIndex, homeShell, 'filesystem root and rewrite destination must agree');
 assert.ok(!config.rewrites.some(route => route.source === '/(.*)'), 'unknown paths must not serve HTTP 200');
 assert.ok((await readFile(new URL('robots.txt', root), 'utf8')).includes('Sitemap: https://bakhtiyor.me/sitemap.xml'));
-console.log('SEO build checks passed: four public heads, JSON-LD, canonicals, private/404 exclusions, fallback and robots.');
+console.log(`SEO build checks passed: ${Object.keys(publicPages).length} public heads, JSON-LD, canonicals, private/404 exclusions, fallback and robots.`);

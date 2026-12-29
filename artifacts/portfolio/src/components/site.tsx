@@ -87,6 +87,7 @@ export function SiteHeader() {
       <Link href="/projects" onClick={() => setOpen(false)} data-testid="link-nav-projects" className={`${mobile ? "py-3 text-2xl" : "px-3 py-1.5 text-[13.5px]"} rounded-full text-foreground/70 transition-colors hover:text-foreground`}>{t("Projects")}</Link>
       <Link href="/blog" onClick={() => setOpen(false)} data-testid="link-nav-blog" className={`${mobile ? "py-3 text-2xl" : "px-3 py-1.5 text-[13.5px]"} rounded-full text-foreground/70 transition-colors hover:text-foreground`}>{t("Blog")}</Link>
       <button type="button" onClick={() => { setOpen(false); go("about"); }} data-testid="link-nav-about" className={`${mobile ? "py-3 text-left text-2xl" : "px-3 py-1.5 text-[13.5px]"} rounded-full text-foreground/70 transition-colors hover:text-foreground`}>{t("About")}</button>
+      <Link href="/playground" onClick={() => setOpen(false)} data-testid="link-nav-playground" className={`${mobile ? "py-3 text-2xl" : "px-3 py-1.5 text-[13.5px]"} rounded-full text-foreground/70 transition-colors hover:text-foreground`}>{t("Playground")}</Link>
       <Link href="/working-on" onClick={() => setOpen(false)} data-testid="link-nav-working-on" className={`${mobile ? "mobile-nav-action" : "ml-1 px-3.5 py-1.5 text-[13.5px]"} group inline-flex items-center gap-2 rounded-full border border-[hsl(var(--green)/0.25)] bg-[hsl(var(--green)/0.06)] text-[hsl(var(--green))] transition-colors hover:bg-[hsl(var(--green)/0.11)]`}>
         <span className="pulse-dot relative inline-block h-1.5 w-1.5 rounded-full bg-[hsl(var(--green))]" />
         {t("Working on")}
@@ -152,6 +153,7 @@ export function SiteFooter() {
           <Link href="/projects" className="link-underline hover:text-foreground">{t("Projects")}</Link>
           <Link href="/blog" className="link-underline hover:text-foreground">{t("Blog")}</Link>
           <button type="button" onClick={() => go("about")} className="link-underline hover:text-foreground">{t("About")}</button>
+          <Link href="/playground" className="link-underline hover:text-foreground">{t("Playground")}</Link>
           <Link href="/working-on" className="link-underline hover:text-foreground">{t("Working on")}</Link>
           <a href="https://github.com/BakhtiyorParpiboev" rel="me" className="link-underline hover:text-foreground" aria-label="Bakhtiyor Parpiboev on GitHub">GitHub</a>
           <Link href="/talkwithme" className="link-underline hover:text-foreground">{t("Contact")}</Link>

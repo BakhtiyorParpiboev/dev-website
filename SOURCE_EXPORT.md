@@ -98,6 +98,8 @@ The frontend output is `artifacts/portfolio/dist/public`, including generated `s
 
 When upgrading an existing database for translated content, apply [the content translations migration](lib/db/migrations/001_content_translations.sql) before deploying the new API. The migration adds an empty translations object to existing content rows.
 
+Before deploying Word Bubbles, apply [the Playground migration](lib/db/migrations/003_playground_words.sql) to the verified target database. It creates the glossary table without modifying existing content. The API accepts production glossary writes from the configured `SITE_URL` origin and requires a verified owner session.
+
 ## Editing content
 
 Visit `/admin`, authenticate with the configured owner's email, and verify it. Use the editor for projects, blog posts, profile text, current focus, social/contact links, and document URLs. Other accounts must remain unable to edit.

@@ -34,7 +34,7 @@ export const CreateVisitorMessageResponse = zod.object({
  * @summary List messages for the verified site owner
  */
 export const ListVisitorMessagesResponseItem = zod.object({
-  "id": zod.number().int(),
+  "id": zod.int(),
   "name": zod.string(),
   "message": zod.string(),
   "createdAt": zod.string()
@@ -402,7 +402,7 @@ export const ListContentResponseItem = zod.object({
 }).optional()
 }).optional()
 }).and(zod.object({
-  "id": zod.number().int(),
+  "id": zod.int(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
 }))
@@ -548,7 +548,7 @@ export const CreateContentResponse = zod.object({
 }).optional()
 }).optional()
 }).and(zod.object({
-  "id": zod.number().int(),
+  "id": zod.int(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
 }))
@@ -627,7 +627,7 @@ export const GetContentResponse = zod.object({
 }).optional()
 }).optional()
 }).and(zod.object({
-  "id": zod.number().int(),
+  "id": zod.int(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
 }))
@@ -776,7 +776,7 @@ export const UpdateContentResponse = zod.object({
 }).optional()
 }).optional()
 }).and(zod.object({
-  "id": zod.number().int(),
+  "id": zod.int(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
 }))
@@ -787,6 +787,108 @@ export const DeleteContentParams = zod.object({
 })
 
 export const DeleteContentResponse = zod.void()
+
+
+/**
+ * @summary List Word Bubbles terms, oldest first
+ */
+export const listPlaygroundWordsResponseOneNameMax = 60;
+
+export const listPlaygroundWordsResponseOneDescriptionMax = 1000;
+
+
+
+export const ListPlaygroundWordsResponseItem = zod.object({
+  "name": zod.string().min(1).max(listPlaygroundWordsResponseOneNameMax),
+  "description": zod.string().min(1).max(listPlaygroundWordsResponseOneDescriptionMax)
+}).and(zod.object({
+  "id": zod.int(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+}))
+export const ListPlaygroundWordsResponse = zod.array(ListPlaygroundWordsResponseItem)
+
+
+/**
+ * @summary Add a word (verified owner only)
+ */
+export const createPlaygroundWordBodyNameMax = 60;
+
+export const createPlaygroundWordBodyDescriptionMax = 1000;
+
+
+
+export const CreatePlaygroundWordBody = zod.object({
+  "name": zod.string().min(1).max(createPlaygroundWordBodyNameMax),
+  "description": zod.string().min(1).max(createPlaygroundWordBodyDescriptionMax)
+})
+
+export const createPlaygroundWordResponseOneNameMax = 60;
+
+export const createPlaygroundWordResponseOneDescriptionMax = 1000;
+
+
+
+export const CreatePlaygroundWordResponse = zod.object({
+  "name": zod.string().min(1).max(createPlaygroundWordResponseOneNameMax),
+  "description": zod.string().min(1).max(createPlaygroundWordResponseOneDescriptionMax)
+}).and(zod.object({
+  "id": zod.int(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+}))
+
+
+/**
+ * @summary Edit a word (verified owner only)
+ */
+export const updatePlaygroundWordPathIdMax = 2147483647;
+
+
+
+export const UpdatePlaygroundWordParams = zod.object({
+  "id": zod.coerce.number().int().min(1).max(updatePlaygroundWordPathIdMax)
+})
+
+export const updatePlaygroundWordBodyNameMax = 60;
+
+export const updatePlaygroundWordBodyDescriptionMax = 1000;
+
+
+
+export const UpdatePlaygroundWordBody = zod.object({
+  "name": zod.string().min(1).max(updatePlaygroundWordBodyNameMax),
+  "description": zod.string().min(1).max(updatePlaygroundWordBodyDescriptionMax)
+})
+
+export const updatePlaygroundWordResponseOneNameMax = 60;
+
+export const updatePlaygroundWordResponseOneDescriptionMax = 1000;
+
+
+
+export const UpdatePlaygroundWordResponse = zod.object({
+  "name": zod.string().min(1).max(updatePlaygroundWordResponseOneNameMax),
+  "description": zod.string().min(1).max(updatePlaygroundWordResponseOneDescriptionMax)
+}).and(zod.object({
+  "id": zod.int(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+}))
+
+
+/**
+ * @summary Delete a word (verified owner only)
+ */
+export const deletePlaygroundWordPathIdMax = 2147483647;
+
+
+
+export const DeletePlaygroundWordParams = zod.object({
+  "id": zod.coerce.number().int().min(1).max(deletePlaygroundWordPathIdMax)
+})
+
+export const DeletePlaygroundWordResponse = zod.void()
 
 
 /**

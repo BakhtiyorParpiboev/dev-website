@@ -4,5 +4,6 @@ Disallow: /api/
 Allow: /api/profile
 Allow: /api/content
 Allow: /api/images/
+Allow: /api/playground/
 
 Sitemap: https://bakhtiyor.me/sitemap.xml

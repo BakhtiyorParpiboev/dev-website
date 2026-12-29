@@ -23,6 +23,17 @@ export const profileTable = pgTable("portfolio_profile", {
   data: jsonb("data").$type<Record<string, unknown>>().notNull(),
 });
 
+// Word Bubbles terms. nameKey is the trimmed, lowercased name, so uniqueness
+// ignores capitalization; the API never exposes it.
+export const playgroundWordsTable = pgTable("playground_words", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  nameKey: text("name_key").notNull().unique(),
+  description: text("description").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).defaultNow().notNull(),
+});
+
 export const visitorMessagesTable = pgTable("visitor_messages", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),

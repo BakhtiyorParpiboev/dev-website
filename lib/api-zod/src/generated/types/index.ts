@@ -16,6 +16,8 @@ export * from './healthStatus';
 export * from './listContentKind';
 export * from './listContentParams';
 export * from './messageReceipt';
+export * from './playgroundWord';
+export * from './playgroundWordInput';
 export * from './profile';
 export * from './profileLocale';
 export * from './profileTranslations';

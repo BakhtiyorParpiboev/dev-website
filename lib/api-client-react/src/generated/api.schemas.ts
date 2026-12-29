@@ -165,6 +165,25 @@ export type Content = ContentInput & {
   updatedAt: string;
 };
 
+export interface PlaygroundWordInput {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  name: string;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  description: string;
+}
+
+export type PlaygroundWord = PlaygroundWordInput & {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
 export interface HealthStatus {
   status: string;
 }

@@ -31,6 +31,8 @@ import type {
   HealthStatus,
   ListContentParams,
   MessageReceipt,
+  PlaygroundWord,
+  PlaygroundWordInput,
   Profile,
   UploadedImage,
   VisitorMessage,
@@ -1143,6 +1145,358 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getDeleteContentMutationOptions(options), queryClient);
+    }
+
+export const getListPlaygroundWordsUrl = () => {
+
+
+
+
+  return `/api/playground/words`
+}
+
+/**
+ * @summary List Word Bubbles terms, oldest first
+ */
+export const listPlaygroundWords = async ( options?: Parameters<typeof customFetch>[1]): Promise<PlaygroundWord[]> => {
+
+  return customFetch<PlaygroundWord[]>(getListPlaygroundWordsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPlaygroundWordsQueryKey = () => {
+    return [
+    `/api/playground/words`
+    ] as const;
+    }
+
+
+export const getListPlaygroundWordsQueryOptions = <TData = Awaited<ReturnType<typeof listPlaygroundWords>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlaygroundWords>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPlaygroundWordsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPlaygroundWords>>> = ({ signal }) => listPlaygroundWords({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPlaygroundWords>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListPlaygroundWordsQueryResult = NonNullable<Awaited<ReturnType<typeof listPlaygroundWords>>>
+export type ListPlaygroundWordsQueryError = ErrorType<unknown>
+
+
+export function useListPlaygroundWords<TData = Awaited<ReturnType<typeof listPlaygroundWords>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlaygroundWords>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPlaygroundWords>>,
+          TError,
+          Awaited<ReturnType<typeof listPlaygroundWords>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPlaygroundWords<TData = Awaited<ReturnType<typeof listPlaygroundWords>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlaygroundWords>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPlaygroundWords>>,
+          TError,
+          Awaited<ReturnType<typeof listPlaygroundWords>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPlaygroundWords<TData = Awaited<ReturnType<typeof listPlaygroundWords>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlaygroundWords>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List Word Bubbles terms, oldest first
+ */
+
+export function useListPlaygroundWords<TData = Awaited<ReturnType<typeof listPlaygroundWords>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlaygroundWords>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListPlaygroundWordsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreatePlaygroundWordUrl = () => {
+
+
+
+
+  return `/api/playground/words`
+}
+
+/**
+ * @summary Add a word (verified owner only)
+ */
+export const createPlaygroundWord = async (playgroundWordInput: PlaygroundWordInput, options?: Parameters<typeof customFetch>[1]): Promise<PlaygroundWord> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<PlaygroundWord>(getCreatePlaygroundWordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(playgroundWordInput)
+  }
+);}
+
+
+
+
+
+export const getCreatePlaygroundWordMutationKey = () => ['createPlaygroundWord'] as const;
+
+export const getCreatePlaygroundWordMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPlaygroundWord>>, TError,CreatePlaygroundWordMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPlaygroundWord>>, TError,CreatePlaygroundWordMutationVariables, TContext> => {
+
+const mutationKey = getCreatePlaygroundWordMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPlaygroundWord>>, CreatePlaygroundWordMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createPlaygroundWord(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePlaygroundWordMutationResult = NonNullable<Awaited<ReturnType<typeof createPlaygroundWord>>>
+    export type CreatePlaygroundWordMutationBody = BodyType<PlaygroundWordInput>
+    export type CreatePlaygroundWordMutationError = ErrorType<void>
+    export type CreatePlaygroundWordMutationVariables = {data: BodyType<PlaygroundWordInput>}
+
+    /**
+ * @summary Add a word (verified owner only)
+ */
+export const useCreatePlaygroundWord = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPlaygroundWord>>, TError,CreatePlaygroundWordMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createPlaygroundWord>>,
+        TError,
+        CreatePlaygroundWordMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreatePlaygroundWordMutationOptions(options), queryClient);
+    }
+
+export const getUpdatePlaygroundWordUrl = (id: number,) => {
+
+
+
+
+  return `/api/playground/words/${id}`
+}
+
+/**
+ * @summary Edit a word (verified owner only)
+ */
+export const updatePlaygroundWord = async (id: number,
+    playgroundWordInput: PlaygroundWordInput, options?: Parameters<typeof customFetch>[1]): Promise<PlaygroundWord> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<PlaygroundWord>(getUpdatePlaygroundWordUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(playgroundWordInput)
+  }
+);}
+
+
+
+
+
+export const getUpdatePlaygroundWordMutationKey = () => ['updatePlaygroundWord'] as const;
+
+export const getUpdatePlaygroundWordMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePlaygroundWord>>, TError,UpdatePlaygroundWordMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updatePlaygroundWord>>, TError,UpdatePlaygroundWordMutationVariables, TContext> => {
+
+const mutationKey = getUpdatePlaygroundWordMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updatePlaygroundWord>>, UpdatePlaygroundWordMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updatePlaygroundWord(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdatePlaygroundWordMutationResult = NonNullable<Awaited<ReturnType<typeof updatePlaygroundWord>>>
+    export type UpdatePlaygroundWordMutationBody = BodyType<PlaygroundWordInput>
+    export type UpdatePlaygroundWordMutationError = ErrorType<void>
+    export type UpdatePlaygroundWordMutationVariables = {id: number;data: BodyType<PlaygroundWordInput>}
+
+    /**
+ * @summary Edit a word (verified owner only)
+ */
+export const useUpdatePlaygroundWord = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePlaygroundWord>>, TError,UpdatePlaygroundWordMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updatePlaygroundWord>>,
+        TError,
+        UpdatePlaygroundWordMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdatePlaygroundWordMutationOptions(options), queryClient);
+    }
+
+export const getDeletePlaygroundWordUrl = (id: number,) => {
+
+
+
+
+  return `/api/playground/words/${id}`
+}
+
+/**
+ * @summary Delete a word (verified owner only)
+ */
+export const deletePlaygroundWord = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getDeletePlaygroundWordUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeletePlaygroundWordMutationKey = () => ['deletePlaygroundWord'] as const;
+
+export const getDeletePlaygroundWordMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePlaygroundWord>>, TError,DeletePlaygroundWordMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deletePlaygroundWord>>, TError,DeletePlaygroundWordMutationVariables, TContext> => {
+
+const mutationKey = getDeletePlaygroundWordMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deletePlaygroundWord>>, DeletePlaygroundWordMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  deletePlaygroundWord(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeletePlaygroundWordMutationResult = NonNullable<Awaited<ReturnType<typeof deletePlaygroundWord>>>
+
+    export type DeletePlaygroundWordMutationError = ErrorType<void>
+    export type DeletePlaygroundWordMutationVariables = {id: number}
+
+    /**
+ * @summary Delete a word (verified owner only)
+ */
+export const useDeletePlaygroundWord = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePlaygroundWord>>, TError,DeletePlaygroundWordMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deletePlaygroundWord>>,
+        TError,
+        DeletePlaygroundWordMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeletePlaygroundWordMutationOptions(options), queryClient);
     }
 
 export const getHealthCheckUrl = () => {

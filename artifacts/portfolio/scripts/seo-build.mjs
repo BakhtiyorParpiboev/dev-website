@@ -31,6 +31,18 @@ export const publicPages = {
     description:
       "Current focus and ongoing explorations by Parpiboev Bakhtiyor, software engineer.",
   },
+  playground: {
+    path: "/playground",
+    title: "Playground — Parpiboev Bakhtiyor",
+    description:
+      "Small games by Parpiboev Bakhtiyor, software engineer, built for learning and fun.",
+  },
+  "word-bubbles": {
+    path: "/playground/word-bubbles",
+    title: "Word Bubbles — Parpiboev Bakhtiyor",
+    description:
+      "A playful glossary of software engineering terms by Parpiboev Bakhtiyor. Tap a bubble to see what it means.",
+  },
 };
 
 const escapeHtml = (value) =>

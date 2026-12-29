@@ -30,6 +30,14 @@
       "destination": "/seo/working-on.html"
     },
     {
+      "source": "/playground",
+      "destination": "/seo/playground.html"
+    },
+    {
+      "source": "/playground/word-bubbles",
+      "destination": "/seo/word-bubbles.html"
+    },
+    {
       "source": "/projects/:slug",
       "destination": "/seo/article.html"
     },
